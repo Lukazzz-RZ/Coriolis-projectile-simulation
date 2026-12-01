@@ -1,94 +1,38 @@
-# Coriolis Projectile Simulation
+# Projectile motion in a rotating reference frame
 
-## Overview
+**Numerical integration of classical mechanics with linear drag and Earth's rotation.**
 
-This project simulates the trajectory of a projectile under the influence of:
+This project compares a projectile trajectory in a rotating frame with a reference trajectory including gravity and linear drag only.
 
-* Gravity
-* Linear air drag
-* Coriolis acceleration
-* Centrifugal acceleration
+![Comparison of trajectories](figures/Comparations.png)
 
-The goal is to analyze how Earth's rotation affects the motion compared to a simplified model with only gravity and drag.
+## Physical model
 
----
+In the simplified rotating frame, the equation of motion is
 
-## Main result
+$$\dot{\mathbf v}=\mathbf g-\gamma\mathbf v-2\boldsymbol\Omega\times\mathbf v-\boldsymbol\Omega\times(\boldsymbol\Omega\times\mathbf r).$$
 
-![Comparison](figures/Comparations.png)
+Here the angular velocity depends on latitude, and the drag is proportional to velocity. The code uses a fixed-step, velocity-first Euler update.
 
-This figure summarizes the simulation:
+## Results
 
-* 3D trajectory with and without Earth's rotation
-* Height evolution over time
-* Horizontal deviation caused by rotation
-* Key metrics such as flight time and total distance
+![Horizontal deviation over time](figures/HorizontalDesv%20vs%20time.png)
 
----
+The rotation terms introduce a lateral displacement relative to the reference trajectory. The horizontal projection makes the effect easier to distinguish.
 
-## Horizontal deviation
+![Horizontal projection](figures/XY%20view.png)
 
-![Horizontal deviation](figures/HorizontalDesv%20vs%20time.png)
-
-The Coriolis effect introduces a lateral displacement that grows over time.
-
-Although small for short trajectories, the deviation becomes significant over longer distances.
-
----
-
-## Top view of the trajectory
-
-![Top view](figures/XY%20view.png)
-
-The horizontal projection clearly shows the deviation between:
-
-* The trajectory with Earth's rotation
-* The reference trajectory (gravity + drag only)
-
-This view makes the Coriolis effect much easier to visualize.
-
----
-
-## Physical interpretation
-
-* Without rotation, motion is confined to a vertical plane
-* With rotation, the projectile experiences lateral acceleration
-* The deviation depends on velocity, latitude, and flight time
-
----
-
-## Usage
-
-Install dependencies:
+## Run the simulation
 
 ```bash
-pip install numpy matplotlib
-```
-
-Run the simulation:
-
-```bash
+python -m pip install numpy matplotlib
 python coriolis_projectile.py
 ```
 
----
+Change `SimulationConfig` in [coriolis_projectile.py](coriolis_projectile.py) to vary the latitude, timestep, drag or initial conditions. The current script prints flight time, travelled distance and horizontal deviation, then displays the 3D trajectory comparison. The additional historical plots above are supplied for context.
 
-## Project structure
+## Numerical limitations
 
-```text
-.
-├── coriolis_projectile.py
-├── figures/
-│   ├── Comparations.png
-│   ├── HorizontalDesv vs time.png
-│   └── XY view.png
-└── README.md
-```
+This is an illustrative mechanics model, not a precision trajectory solver. Gravity is constant, drag is linear, ground crossing is detected at a discrete timestep, and the reference trajectory is evaluated over the rotating trajectory's time grid rather than at its own interpolated impact time. Quantitative comparisons should be checked for timestep convergence.
 
----
-
-## Conclusion
-
-The simulation shows that Earth's rotation introduces measurable deviations in projectile motion.
-
-Even in simple models, the Coriolis effect becomes visible when analyzing trajectories in detail, especially in the horizontal plane.
+[Source code](coriolis_projectile.py)
