@@ -25,7 +25,7 @@ The rotation terms introduce a lateral displacement relative to the reference tr
 ## Run the simulation
 
 ```bash
-python -m pip install numpy matplotlib
+python -m pip install -r requirements.txt
 python coriolis_projectile.py
 ```
 
@@ -36,3 +36,7 @@ Change `SimulationConfig` in [coriolis_projectile.py](coriolis_projectile.py) to
 This is an illustrative mechanics model, not a precision trajectory solver. Gravity is constant, drag is linear, ground crossing is detected at a discrete timestep, and the reference trajectory is evaluated over the rotating trajectory's time grid rather than at its own interpolated impact time. Quantitative comparisons should be checked for timestep convergence.
 
 [Source code](coriolis_projectile.py)
+
+## Automated checks
+
+Run `python -m unittest discover -s tests -v`. The numerical tests check known analytical cases and are configured to run in [GitHub Actions](.github/workflows/tests.yml). They do not reproduce all historical figures.
