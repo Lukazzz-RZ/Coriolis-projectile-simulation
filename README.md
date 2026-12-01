@@ -1,5 +1,7 @@
 # Projectile motion in a rotating reference frame
 
+[![Build / numerical checks](https://github.com/Lukazzz-RZ/Coriolis-projectile-simulation/actions/workflows/tests.yml/badge.svg)](https://github.com/Lukazzz-RZ/Coriolis-projectile-simulation/actions/workflows/tests.yml)
+
 **Numerical integration of classical mechanics with linear drag and Earth's rotation.**
 
 This project compares a projectile trajectory in a rotating frame with a reference trajectory including gravity and linear drag only.
