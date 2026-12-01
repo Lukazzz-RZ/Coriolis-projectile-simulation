@@ -42,3 +42,7 @@ The simulation uses constant gravity, linear drag and fixed-step integration. Bo
 ## Verification
 
 Run `python -m unittest discover -s tests -v`. The numerical tests check known analytical cases and are configured to run in [GitHub Actions](.github/workflows/tests.yml). The workflow also verifies the exported trajectory and all three plots.
+
+## Citation
+
+See [CITATION.cff](CITATION.cff) for software citation metadata.
