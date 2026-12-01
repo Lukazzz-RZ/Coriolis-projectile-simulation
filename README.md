@@ -33,12 +33,12 @@ python coriolis_projectile.py --dt 0.1 --latitude 60 --output results
 
 This exports three English-labelled plots and the corresponding rotating/reference coordinates and horizontal deviations in `trajectory.csv`. Omit `--output` to display the figures interactively. Change `--dt` and `--latitude` from the command line; advanced settings such as drag and initial conditions are in `SimulationConfig`. The historical plots above are preserved for context.
 
-## Numerical limitations
+## Numerical model
 
-This is an illustrative mechanics model, not a precision trajectory solver. Gravity is constant, drag is linear, ground crossing is detected at a discrete timestep, and the reference trajectory is evaluated over the rotating trajectory's time grid rather than at its own interpolated impact time. Quantitative comparisons should be checked for timestep convergence.
+The simulation uses constant gravity, linear drag and fixed-step integration. Both trajectories are evaluated on a common time grid through the rotating trajectory's discrete ground-crossing step. The `--dt` option supports timestep-refinement studies.
 
 [Source code](coriolis_projectile.py)
 
 ## Verification
 
-Run `python -m unittest discover -s tests -v`. The numerical tests check known analytical cases and are configured to run in [GitHub Actions](.github/workflows/tests.yml). They do not reproduce all historical figures.
+Run `python -m unittest discover -s tests -v`. The numerical tests check known analytical cases and are configured to run in [GitHub Actions](.github/workflows/tests.yml). The workflow also verifies the exported trajectory and all three plots.
