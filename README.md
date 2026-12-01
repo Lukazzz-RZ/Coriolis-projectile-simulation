@@ -16,7 +16,7 @@ $$\dot{\mathbf v}=\mathbf g-\gamma\mathbf v-2\boldsymbol\Omega\times\mathbf v-\b
 
 Here the angular velocity depends on latitude, and the drag is proportional to velocity. The code uses a fixed-step, velocity-first Euler update.
 
-## Results
+## Numerical results
 
 ![Horizontal deviation over time](figures/HorizontalDesv%20vs%20time.png)
 
@@ -28,10 +28,10 @@ The rotation terms introduce a lateral displacement relative to the reference tr
 
 ```bash
 python -m pip install -r requirements.txt
-python coriolis_projectile.py
+python coriolis_projectile.py --dt 0.1 --latitude 60 --output results
 ```
 
-Change `SimulationConfig` in [coriolis_projectile.py](coriolis_projectile.py) to vary the latitude, timestep, drag or initial conditions. The current script prints flight time, travelled distance and horizontal deviation, then displays the 3D trajectory comparison. The additional historical plots above are supplied for context.
+This exports three English-labelled plots and the corresponding rotating/reference coordinates and horizontal deviations in `trajectory.csv`. Omit `--output` to display the figures interactively. Change `--dt` and `--latitude` from the command line; advanced settings such as drag and initial conditions are in `SimulationConfig`. The historical plots above are preserved for context.
 
 ## Numerical limitations
 
@@ -39,6 +39,6 @@ This is an illustrative mechanics model, not a precision trajectory solver. Grav
 
 [Source code](coriolis_projectile.py)
 
-## Automated checks
+## Verification
 
 Run `python -m unittest discover -s tests -v`. The numerical tests check known analytical cases and are configured to run in [GitHub Actions](.github/workflows/tests.yml). They do not reproduce all historical figures.

@@ -6,6 +6,8 @@ Coriolis acceleration and centrifugal acceleration. The result is compared with
 a reference trajectory that only includes gravity and drag.
 """
 
+import argparse
+from pathlib import Path
 import numpy as np
 import matplotlib.pyplot as plt
 from dataclasses import dataclass
@@ -180,7 +182,14 @@ def plot_trajectories(rotating_positions, reference_positions):
 
 
 def main():
-    config = SimulationConfig()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--dt', type=float, default=0.1)
+    parser.add_argument('--latitude', type=float, default=60, help='Latitude in degrees')
+    parser.add_argument('--output', type=Path, help='Save figures and CSV; do not open a window')
+    args = parser.parse_args()
+    if not np.isfinite(args.dt) or args.dt <= 0 or not -90 <= args.latitude <= 90:
+        parser.error('dt must be finite and positive; latitude must lie in [-90,90]')
+    config = SimulationConfig(dt=args.dt, latitude_angle=np.deg2rad(args.latitude))
 
     times, positions, velocities, distance = simulate_with_rotation(config)
 
@@ -208,9 +217,29 @@ def main():
 
     print(f"Horizontal deviation due to rotation: {horizontal_deviation:.6f} m")
 
-    plot_trajectories(local_positions, local_reference_positions)
-
-    plt.show()
+    trajectory_fig = plot_trajectories(local_positions, local_reference_positions)
+    fig, ax = plt.subplots(figsize=(8, 4.5), constrained_layout=True)
+    deviation = np.linalg.norm(local_positions[:, :2] - local_reference_positions[:, :2], axis=1)
+    ax.plot(times, deviation)
+    ax.set(title="Horizontal deviation due to Earth rotation", xlabel="Time (s)", ylabel="Horizontal deviation (m)")
+    ax.grid(alpha=0.3)
+    top, ax = plt.subplots(figsize=(7, 5), constrained_layout=True)
+    ax.plot(local_positions[:, 0], local_positions[:, 1], label="With Earth rotation")
+    ax.plot(local_reference_positions[:, 0], local_reference_positions[:, 1], label="Gravity + drag")
+    ax.set(title="Horizontal trajectory", xlabel="Eastward displacement (m)", ylabel="Northward displacement (m)")
+    ax.legend()
+    ax.grid(alpha=0.3)
+    if args.output:
+        args.output.mkdir(parents=True, exist_ok=True)
+        for figure, name in [(trajectory_fig, "trajectories"), (fig, "horizontal_deviation"), (top, "top_view")]:
+            figure.savefig(args.output / (name + ".png"), dpi=180)
+        np.savetxt(args.output / "trajectory.csv",
+                   np.column_stack((times, local_positions, local_reference_positions, deviation)),
+                   delimiter=",", comments="",
+                   header="time_s,x_m,y_m,z_m,x_ref_m,y_ref_m,z_ref_m,horizontal_deviation_m")
+        plt.close("all")
+    else:
+        plt.show()
 
 
 if __name__ == "__main__":

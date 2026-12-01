@@ -12,3 +12,5 @@ jobs:
           python-version: "3.11"
       - run: python -m pip install -r requirements.txt
       - run: python -m unittest discover -s tests -v
+      - run: python coriolis_projectile.py --output demo
+      - run: test -s demo/trajectory.csv && test -s demo/trajectories.png && test -s demo/horizontal_deviation.png && test -s demo/top_view.png
